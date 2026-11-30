@@ -1,0 +1,346 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --font-body: "Nunito", ui-rounded, "Segoe UI", system-ui, sans-serif;
+
+  --color-ink: #3b2a5a;
+  --color-ink-soft: #6b5b86;
+  --color-cream: #fffaf2;
+  --color-sunny: #ffd166;
+  --color-coral: #ff8a65;
+  --color-bubble: #ff7eb6;
+  --color-mint: #5eead4;
+  --color-sky-k: #7cc8ff;
+  --color-grape: #a78bfa;
+
+  --shadow-soft: 0 10px 30px -12px rgb(59 42 90 / 0.25);
+  --shadow-card: 0 18px 40px -18px rgb(59 42 90 / 0.35);
+  --shadow-pop: 0 6px 0 0 rgb(59 42 90 / 0.18);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-drift: drift 60s linear infinite;
+  --animate-twinkle: twinkle 2.6s ease-in-out infinite;
+  --animate-wiggle: wiggle 1.2s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes drift {
+    from { transform: translateX(-20vw); }
+    to { transform: translateX(120vw); }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.35; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.1); }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-body text-ink antialiased;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #ffe4f1 0%, transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, #dff3ff 0%, transparent 55%),
+      radial-gradient(900px 700px at 50% 110%, #e9ffe8 0%, transparent 60%),
+      #fffaf2;
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4, h5 {
+    @apply font-display;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  /* One consistent, high-contrast focus ring for keyboard users only */
+  :where(a, button, [role='button'], summary, [tabindex]:not([tabindex='-1'])):focus-visible {
+    outline: 3px solid #ec4899;
+    outline-offset: 3px;
+    border-radius: 14px;
+  }
+  /* form fields already show their own violet glow ring */
+  :where(input:not([type='checkbox']):not([type='radio']), select, textarea):focus-visible {
+    outline: none;
+  }
+  ::selection {
+    background: #ffd166;
+    color: #3b2a5a;
+  }
+}
+
+@layer components {
+  .container-k {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .card-k {
+    @apply rounded-[28px] bg-white/85 shadow-card ring-1 ring-white backdrop-blur;
+  }
+  .chip-k {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold tracking-wide;
+  }
+  .input-k {
+    @apply w-full rounded-2xl border-2 border-violet-100 bg-white px-4 py-3 font-semibold text-ink placeholder:text-ink-soft/50 outline-none transition focus:border-violet-400 focus:ring-4 focus:ring-violet-200/60;
+  }
+  .input-k.has-error {
+    @apply border-rose-300 focus:border-rose-400 focus:ring-rose-200/60;
+  }
+  .label-k {
+    @apply mb-1.5 block text-sm font-extrabold text-ink;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-orange-400 via-pink-500 to-violet-500 bg-clip-text text-transparent;
+  }
+}
+
+/* ───────── SVG character micro-animations ─────────
+ * Transform origins are set inline as fill-box percentages so they stay
+ * correct when a character is cropped (avatars) or nested in a scene. */
+.wk-char .wk-blink, .wk-char .wk-wave, .wk-char .wk-head, .wk-char .wk-ear,
+.wk-char .wk-ear-r, .wk-char .wk-tail, .wk-char .wk-breathe, .wk-char .wk-flap,
+.wk-char .wk-twinkle, .wk-blink {
+  transform-box: fill-box;
+}
+.wk-blink { transform-origin: center; animation: wk-blink 4.8s infinite; }
+.wk-char:not(.wk-anim) .wk-blink { animation: none; }
+.wk-anim .wk-wave { animation: wk-wave 3.2s ease-in-out infinite; }
+.wk-anim .wk-head { animation: wk-tilt 6s ease-in-out infinite; }
+.wk-anim .wk-ear { animation: wk-ear 4s ease-in-out infinite; }
+.wk-anim .wk-ear-r { animation: wk-ear 4s ease-in-out 0.25s infinite; }
+.wk-anim .wk-tail { animation: wk-tail 2.6s ease-in-out infinite; }
+.wk-anim .wk-breathe { animation: wk-breathe 3.4s ease-in-out infinite; }
+.wk-anim .wk-flap { animation: wk-flap 1.4s ease-in-out infinite; }
+.wk-anim .wk-twinkle { transform-origin: center; animation: twinkle 2.4s ease-in-out infinite; }
+.wk-anim .wk-peek { animation: wk-peek 0.35s ease-out both; }
+
+/* hover reactions: quick excited wave, bouncy nod, ear wiggle */
+.wk-anim:hover .wk-wave { animation: wk-wave-fast 0.7s ease-in-out infinite; }
+.wk-anim:hover .wk-head { animation: wk-nod 0.6s ease-in-out infinite; }
+.wk-anim:hover .wk-ear, .wk-anim:hover .wk-ear-r { animation-duration: 0.8s; }
+.wk-anim:hover .wk-flap { animation-duration: 0.35s; }
+
+@keyframes wk-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.08); }
+}
+@keyframes wk-wave {
+  0%, 55%, 100% { transform: rotate(0deg); }
+  12% { transform: rotate(18deg); }
+  24% { transform: rotate(-8deg); }
+  36% { transform: rotate(16deg); }
+  46% { transform: rotate(-4deg); }
+}
+@keyframes wk-wave-fast {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(22deg); }
+}
+@keyframes wk-tilt {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-4deg); }
+  70% { transform: rotate(3.5deg); }
+}
+@keyframes wk-nod {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  30% { transform: rotate(-5deg) translateY(-3px); }
+  70% { transform: rotate(5deg) translateY(-1px); }
+}
+@keyframes wk-ear {
+  0%, 80%, 100% { transform: rotate(0deg); }
+  86% { transform: rotate(-9deg); }
+  93% { transform: rotate(6deg); }
+}
+@keyframes wk-tail {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-9deg); }
+}
+@keyframes wk-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.02, 0.985); }
+}
+@keyframes wk-flap {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-28deg); }
+}
+@keyframes wk-peek {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ───────── Subject illustration micro-animations ───────── */
+.wk-spin, .wk-flutter, .wk-flame, .wk-glow, .wk-rise { transform-box: fill-box; transform-origin: center; }
+.wk-spin { animation: wk-spin 9s linear infinite; }
+.wk-rise { animation: wk-rise 2.4s ease-in infinite; }
+.wk-flutter { animation: wk-flutter 0.5s ease-in-out infinite alternate; }
+.wk-glow { animation: wk-glow 1.8s ease-in-out infinite; }
+.wk-flame { transform-origin: top center; animation: wk-flame 0.25s ease-in-out infinite alternate; }
+.wk-globe { animation: wk-globe 6s ease-in-out infinite alternate; }
+.wk-flip { transform-box: fill-box; transform-origin: center; animation: wk-card-flip 3.6s ease-in-out infinite; }
+@keyframes wk-card-flip { 0%, 60%, 100% { transform: scaleX(1); } 75% { transform: scaleX(0.05); } 90% { transform: scaleX(1); } }
+@keyframes wk-spin { to { transform: rotate(360deg); } }
+@keyframes wk-rise {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-34px); opacity: 0; }
+}
+@keyframes wk-flutter { from { transform: scaleX(1); } to { transform: scaleX(0.55); } }
+@keyframes wk-glow { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes wk-flame { from { transform: scaleY(0.8); } to { transform: scaleY(1.2); } }
+@keyframes wk-globe { from { transform: translateX(-5px); } to { transform: translateX(5px); } }
+
+/* ───────── Activity illustration micro-animations ───────── */
+.wk-draw { stroke-dasharray: 120; animation: wk-draw 4.5s ease-in-out infinite; }
+@keyframes wk-draw {
+  0% { stroke-dashoffset: 120; }
+  40%, 85% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+.wk-slide { animation: wk-slide 3s ease-in-out infinite; }
+@keyframes wk-slide {
+  0%, 25% { transform: translateX(0); }
+  50%, 80% { transform: translateX(-31px); }
+  100% { transform: translateX(0); }
+}
+.wk-dash { animation: wk-dash 1.6s linear infinite; }
+@keyframes wk-dash { to { stroke-dashoffset: -20; } }
+.wk-twinkle-s { transform-box: fill-box; transform-origin: center; animation: twinkle 1.8s ease-in-out infinite; }
+.wk-ding { transform-box: fill-box; transform-origin: center bottom; animation: wk-ding 1.4s ease-in-out infinite; }
+@keyframes wk-ding { 0%, 20%, 100% { transform: translateY(0); } 28% { transform: translateY(3px); } 40% { transform: translateY(-1px); } }
+.wk-mallet { transform-box: fill-box; transform-origin: 100% 0%; animation: wk-mallet 1.4s ease-in-out infinite; }
+@keyframes wk-mallet { 0%, 100% { transform: rotate(-12deg); } 25% { transform: rotate(4deg); } 40% { transform: rotate(-8deg); } }
+
+/* ───────── Decorative utilities ───────── */
+.bg-animated {
+  background-size: 220% 220%;
+  animation: wk-gradient 14s ease infinite;
+}
+@keyframes wk-gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.wk-dots {
+  background-image: radial-gradient(rgb(59 42 90 / 0.09) 1.6px, transparent 1.6px);
+  background-size: 22px 22px;
+}
+.wk-dots-light {
+  background-image: radial-gradient(rgb(255 255 255 / 0.45) 1.6px, transparent 1.6px);
+  background-size: 22px 22px;
+}
+.wk-blob {
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  animation: wk-morph 16s ease-in-out infinite;
+}
+@keyframes wk-morph {
+  0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; transform: rotate(0deg); }
+  33% { border-radius: 65% 35% 38% 62% / 55% 61% 39% 45%; }
+  66% { border-radius: 36% 64% 52% 48% / 38% 37% 63% 62%; transform: rotate(8deg); }
+}
+.wk-shine { position: relative; overflow: hidden; }
+.wk-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+.wk-shine:hover::after { transform: translateX(120%); }
+
+.wk-scroll::-webkit-scrollbar { height: 8px; width: 8px; }
+.wk-scroll::-webkit-scrollbar-thumb { background: #e9d5ff; border-radius: 999px; }
+
+.perspective { perspective: 1000px; }
+.preserve-3d { transform-style: preserve-3d; }
+.backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* CSS replacement for JS-driven floating loops */
+.wk-floating { animation: wk-floating 5s ease-in-out infinite; will-change: transform; }
+@keyframes wk-floating {
+  0%, 100% { transform: translateY(0) rotate(calc(var(--rot, 3deg) * -1)); }
+  50% { transform: translateY(var(--amp, -14px)) rotate(var(--rot, 3deg)); }
+}
+
+/* Mobile carousels: hide the scrollbar, the peeking next card is the hint */
+.wk-rail { scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-padding-inline: 1rem; }
+.wk-rail::-webkit-scrollbar { display: none; }
+
+/* Gliding bird across the sky: flies for ~22s, then rests off-screen */
+.wk-glide { left: 0; animation: wk-glide 40s linear 4s infinite; transform: translateX(-12vw); }
+@keyframes wk-glide {
+  0% { transform: translate(-12vw, 0); }
+  14% { transform: translate(18vw, -36px); }
+  28% { transform: translate(50vw, 8px); }
+  42% { transform: translate(82vw, -20px); }
+  55%, 100% { transform: translate(112vw, 0); }
+}
+/* little bird crossing the home hero (the hero clips it with overflow-hidden) */
+.wk-hero-bird { left: 0; animation: wk-hero-bird 22s linear infinite; }
+@keyframes wk-hero-bird {
+  0% { transform: translate(-80px, 0); }
+  25% { transform: translate(25vw, -30px); }
+  50% { transform: translate(50vw, 10px); }
+  72%, 100% { transform: translate(100vw, -10px); }
+}
+
+/* ───────── School bus road trip (RoadTrip.jsx) ─────────
+ * 16s loop: drive in (ease-out) → stop & honk in the middle → drive away
+ * (ease-in) → rest off-screen. Wheels use the same timeline so they stop
+ * turning while the bus is parked. Uses container units (cqw) of .wk-road. */
+.wk-road { container-type: inline-size; }
+.wk-paused, .wk-paused * { animation-play-state: paused !important; }
+.wk-drive { animation: wk-drive 16s infinite; transform: translateX(-280px); }
+@keyframes wk-drive {
+  0% { transform: translateX(-280px); animation-timing-function: cubic-bezier(0.25, 0.7, 0.4, 1); }
+  32% { transform: translateX(calc(50cqw - 110px)); animation-timing-function: linear; }
+  48% { transform: translateX(calc(50cqw - 110px)); animation-timing-function: cubic-bezier(0.6, 0, 0.85, 0.5); }
+  80%, 100% { transform: translateX(calc(100cqw + 60px)); }
+}
+.wk-wheel { transform-box: fill-box; transform-origin: center; animation: wk-wheel 16s infinite; }
+@keyframes wk-wheel {
+  0% { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.25, 0.7, 0.4, 1); }
+  32% { transform: rotate(1440deg); animation-timing-function: linear; }
+  48% { transform: rotate(1440deg); animation-timing-function: cubic-bezier(0.6, 0, 0.85, 0.5); }
+  80%, 100% { transform: rotate(2880deg); }
+}
+.wk-honk { opacity: 0; animation: wk-honk 16s infinite; transform-origin: bottom right; }
+@keyframes wk-honk {
+  0%, 33% { opacity: 0; transform: scale(0.5) translateY(8px); }
+  36%, 45% { opacity: 1; transform: scale(1) translateY(0); }
+  48%, 100% { opacity: 0; transform: scale(0.6) translateY(4px); }
+}
+.wk-bump { animation: wk-bump 0.35s ease-in-out infinite alternate; }
+@keyframes wk-bump { from { transform: translateY(0); } to { transform: translateY(-1.6px); } }
+.wk-puff { transform-box: fill-box; transform-origin: center; animation: wk-puff 1.05s ease-out infinite; }
+@keyframes wk-puff {
+  from { transform: translate(0, 0) scale(0.4); opacity: 0.9; }
+  to { transform: translate(-26px, -14px) scale(1.6); opacity: 0; }
+}
+.wk-beam { animation: twinkle 2.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  /* park the bus in the middle instead of driving */
+  .wk-drive { animation: none !important; transform: translateX(calc(50cqw - 110px)) !important; }
+}
+
+/* Home hero world: slow sun spin, drifting clouds */
+.wk-spin-slow { transform-box: fill-box; transform-origin: center; animation: wk-spin 60s linear infinite; }
+.wk-cloud-a { animation: wk-cloud 14s ease-in-out infinite alternate; }
+.wk-cloud-b { animation: wk-cloud 18s ease-in-out -6s infinite alternate-reverse; }
+@keyframes wk-cloud { from { transform: translateX(-18px); } to { transform: translateX(22px); } }
