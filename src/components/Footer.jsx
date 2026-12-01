@@ -2,11 +2,9 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Heart, Mail, MapPin, Phone, Send } from 'lucide-react'
 import { Logo } from '../illustrations/decor'
-import { Character } from '../illustrations/characters'
 import { useToast } from '../context/ToastContext'
 import { validateEmail } from '../utils/validation'
 import { readJSON, writeJSON } from '../utils/storage'
-import RoadTrip from './RoadTrip'
 
 const YEAR = new Date().getFullYear()
 
@@ -62,14 +60,6 @@ export default function Footer() {
 
   return (
     <footer className="relative mt-20">
-      {/* roadside friends stand on the grass; the bus drives in front of them */}
-      <div className="pointer-events-none absolute left-4 top-9 z-[1] hidden md:block lg:left-16">
-        <Character name="owl" size={100} />
-      </div>
-      <div className="pointer-events-none absolute right-4 top-10 z-[1] hidden md:block lg:right-16">
-        <Character name="dino" size={96} />
-      </div>
-      <RoadTrip />
       <div className="relative overflow-hidden bg-gradient-to-br from-[#3b3470] via-violet-900 to-fuchsia-900 pt-14 text-white">
         <div className="container-k">
           <div className="grid gap-10 pb-12 lg:grid-cols-[1.3fr_2fr]">

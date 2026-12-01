@@ -83,7 +83,7 @@ export default function RoadTrip() {
   return (
     <div ref={ref} className={`wk-road relative h-44 overflow-hidden ${visible ? '' : 'wk-paused'}`} aria-hidden="true">
       {/* rainbow behind the road */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 opacity-90">
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 opacity-90">
         <Rainbow size={300} />
       </div>
       {/* grass bank */}

@@ -80,20 +80,20 @@ export function Moon({ size = 100, ...rest }) {
 }
 
 export function Rainbow({ size = 220, ...rest }) {
-  const bands = ['#fb7185', '#fb923c', '#fde047', '#4ade80', '#60a5fa', '#a78bfa']
+  const bands = ['#f87171', '#fb923c', '#facc15', '#84cc16', '#34d399', '#38bdf8', '#8b5cf6']
   return (
     <svg viewBox="0 0 240 140" width={size} height={size * 0.58} aria-hidden="true" {...rest}>
       {bands.map((c, i) => {
-        const r = 100 - i * 11
-        return <path key={c} d={`M${120 - r} 124 A${r} ${r} 0 0 1 ${120 + r} 124`} stroke={c} strokeWidth="11" fill="none" strokeLinecap="round" />
+        const r = 102 - i * 12
+        return <path key={c} d={`M${120 - r} 126 A${r} ${r} 0 0 1 ${120 + r} 126`} stroke={c} strokeWidth="12" fill="none" />
       })}
       <g fill="#fff">
-        <circle cx="24" cy="122" r="16" />
-        <circle cx="42" cy="116" r="18" />
-        <circle cx="58" cy="126" r="12" />
-        <circle cx="216" cy="122" r="16" />
-        <circle cx="198" cy="116" r="18" />
-        <circle cx="182" cy="126" r="12" />
+        <circle cx="24" cy="124" r="17" />
+        <circle cx="43" cy="117" r="19" />
+        <circle cx="59" cy="127" r="13" />
+        <circle cx="216" cy="124" r="17" />
+        <circle cx="197" cy="117" r="19" />
+        <circle cx="181" cy="127" r="13" />
       </g>
     </svg>
   )

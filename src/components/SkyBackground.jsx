@@ -1,12 +1,9 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { Balloon, Cloud, Sparkle, Star } from '../illustrations/decor'
-import { Bird } from '../illustrations/characters'
-import Floating from './Floating'
+import { Cloud, Sparkle, Star } from '../illustrations/decor'
 
 /*
- * Fixed, softly animated sky behind every page. Three depth layers move at
- * different speeds while scrolling (parallax); clouds drift, stars twinkle,
- * balloons bob and a little bird glides across now and then.
+ * Fixed, softly animated sky behind every page. Color blobs, clouds and stars
+ * move at different speeds while scrolling (parallax).
  */
 const CLOUDS = [
   { top: '7%', size: 170, dur: 95, delay: -10, opacity: 0.95 },
@@ -27,7 +24,6 @@ export default function SkyBackground() {
   const { scrollY } = useScroll()
   const far = useTransform(scrollY, [0, 3000], [0, -150])
   const mid = useTransform(scrollY, [0, 3000], [0, -380])
-  const near = useTransform(scrollY, [0, 3000], [0, -650])
 
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
@@ -50,20 +46,6 @@ export default function SkyBackground() {
           </div>
         ))}
       </motion.div>
-
-      <motion.div style={{ y: near }} className="absolute inset-0 hidden md:block">
-        <Floating className="absolute left-[3%] top-[70%] opacity-70" amplitude={24} duration={7} rotate={4}>
-          <Balloon size={34} color="#ff9ecb" />
-        </Floating>
-        <Floating className="absolute right-[4%] top-[120%] opacity-70" amplitude={30} duration={8} rotate={4} delay={-3}>
-          <Balloon size={30} color="#ffd166" />
-        </Floating>
-      </motion.div>
-
-      {/* a bird glides across the sky now and then (CSS keyframes) */}
-      <div className="wk-glide absolute top-[18%] hidden lg:block">
-        <Bird size={54} color="coral" style={{ transform: 'scaleX(-1)' }} />
-      </div>
     </div>
   )
 }

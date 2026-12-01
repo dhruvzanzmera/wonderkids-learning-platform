@@ -282,15 +282,6 @@
 .wk-rail { scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-padding-inline: 1rem; }
 .wk-rail::-webkit-scrollbar { display: none; }
 
-/* Gliding bird across the sky: flies for ~22s, then rests off-screen */
-.wk-glide { left: 0; animation: wk-glide 40s linear 4s infinite; transform: translateX(-12vw); }
-@keyframes wk-glide {
-  0% { transform: translate(-12vw, 0); }
-  14% { transform: translate(18vw, -36px); }
-  28% { transform: translate(50vw, 8px); }
-  42% { transform: translate(82vw, -20px); }
-  55%, 100% { transform: translate(112vw, 0); }
-}
 /* little bird crossing the home hero (the hero clips it with overflow-hidden) */
 .wk-hero-bird { left: 0; animation: wk-hero-bird 22s linear infinite; }
 @keyframes wk-hero-bird {
