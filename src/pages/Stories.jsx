@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
 import { BookHeart, Search } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
@@ -54,12 +53,12 @@ export default function Stories() {
       </section>
 
       <section className="container-k mt-12">
+        <h2 className="sr-only">Browse stories</h2>
         <div className="mb-8 flex flex-col gap-4 rounded-[28px] bg-white p-4 shadow-soft sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-2">
             {STORY_CATEGORIES.map((c) => (
-              <button key={c} onClick={() => setCat(c)} className={`relative rounded-2xl px-4 py-2 font-display font-medium transition ${cat === c ? 'text-white' : 'hover:bg-violet-50'}`}>
-                {cat === c && <motion.span layoutId="story-filter" className="absolute inset-0 rounded-2xl bg-gradient-to-r from-pink-400 to-violet-500" />}
-                <span className="relative">{c}</span>
+              <button key={c} onClick={() => setCat(c)} className={`relative rounded-2xl px-4 py-2 font-display font-medium transition ${cat === c ? 'bg-gradient-to-r from-pink-400 to-violet-500 text-white shadow-soft' : 'hover:bg-violet-50'}`}>
+                {c}
               </button>
             ))}
           </div>
@@ -68,15 +67,13 @@ export default function Stories() {
             <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search stories..." className="input-k pl-11" aria-label="Search stories" />
           </label>
         </div>
-        <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
-            {list.map((s) => (
-              <motion.div key={s.id} layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }}>
-                <StoryCard story={s} read={user?.progress.stories.includes(s.id)} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {list.map((s) => (
+            <div key={s.id} className="wk-pop-in h-full">
+              <StoryCard story={s} read={user?.progress.stories.includes(s.id)} />
+            </div>
+          ))}
+        </div>
         {list.length === 0 && (
           <div className="flex flex-col items-center py-16 text-center">
             <Character name="bear" size={140} />

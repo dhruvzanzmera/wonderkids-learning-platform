@@ -1,23 +1,20 @@
 import { Suspense, useEffect } from 'react'
 import { useLocation, useOutlet } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import SkyBackground from '../components/SkyBackground'
 import ScrollToTop from '../components/ScrollToTop'
 import PageLoader from '../components/PageLoader'
 import { BackToTop, ScrollProgress } from '../components/ScrollUI'
-import { getPageMeta } from '../utils/pageMeta'
+import { applyPageMeta } from '../utils/pageMeta'
 
 export default function MainLayout() {
   const location = useLocation()
   const outlet = useOutlet()
 
-  // Page-wise browser tab title and meta description
+  // Update page title, meta description, canonical, OG tags and JSON-LD per route
   useEffect(() => {
-    const { title, description } = getPageMeta(location.pathname)
-    document.title = title
-    document.querySelector('meta[name="description"]')?.setAttribute('content', description)
+    applyPageMeta(location.pathname)
   }, [location.pathname])
 
   return (
@@ -29,20 +26,9 @@ export default function MainLayout() {
       <ScrollToTop />
       <SkyBackground />
       <Navbar />
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.main
-          id="main"
-          tabIndex={-1}
-          key={location.pathname}
-          className="flex-1 outline-none"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -12 }}
-          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <Suspense fallback={<PageLoader />}>{outlet}</Suspense>
-        </motion.main>
-      </AnimatePresence>
+      <main id="main" tabIndex={-1} key={location.pathname} className="wk-page-in flex-1 outline-none">
+        <Suspense fallback={<PageLoader />}>{outlet}</Suspense>
+      </main>
       <Footer />
       <BackToTop />
     </div>

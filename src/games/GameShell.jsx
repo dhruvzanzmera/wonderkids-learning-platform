@@ -1,7 +1,7 @@
 import { Suspense, useState } from 'react'
 import PageLoader from '../components/PageLoader'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { ArrowLeft, CircleQuestionMark, Gamepad2, LayoutDashboard, LogIn, Play, RotateCcw, Star, Trophy } from 'lucide-react'
 import { Character } from '../illustrations/characters'
 import { Cloud, Medal, Star as StarShape } from '../illustrations/decor'
@@ -53,6 +53,7 @@ export default function GameShell({ game, children }) {
   }
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="relative">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <Link to="/games" className="inline-flex items-center gap-2 rounded-2xl bg-white px-4 py-2 font-display font-medium shadow-soft ring-1 ring-violet-100 transition hover:-translate-x-0.5">
@@ -73,12 +74,12 @@ export default function GameShell({ game, children }) {
       <div className={`relative overflow-hidden rounded-[40px] bg-gradient-to-br ${game.gradient} p-3 shadow-card sm:p-6`}>
         <Cloud size={150} className="pointer-events-none absolute -left-10 top-4 opacity-60" />
         <Cloud size={110} className="pointer-events-none absolute -right-6 bottom-10 opacity-50" />
-        <div className="relative min-h-[520px] rounded-[32px] bg-white/80 p-4 backdrop-blur sm:p-8">
+        <div className="relative min-h-[520px] rounded-[32px] bg-white/95 p-4 sm:p-8">
           <AnimatePresence mode="wait">
             {phase === 'intro' && (
-              <motion.div key="intro" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }} className="grid items-center gap-8 md:grid-cols-[auto_1fr]">
-                <motion.div className="mx-auto" animate={{ y: [0, -12, 0], rotate: [-3, 3, -3] }} transition={{ duration: 3.5, repeat: Infinity }}>
-                  <Character name={game.character} size={230} />
+              <motion.div key="intro" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95 }} className="grid items-center gap-6 md:grid-cols-[auto_1fr] md:gap-8">
+                <motion.div className="mx-auto w-[160px] sm:w-[230px]" animate={{ y: [0, -12, 0], rotate: [-3, 3, -3] }} transition={{ duration: 3.5, repeat: Infinity }}>
+                  <Character name={game.character} size="100%" />
                 </motion.div>
                 <div>
                   <span className="chip-k mb-3 bg-violet-100 text-violet-600">{game.skill} · Ages {game.ages} · {game.difficulty}</span>
@@ -115,11 +116,11 @@ export default function GameShell({ game, children }) {
               <motion.div key="done" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center py-6 text-center">
                 {result.won !== false && <Confetti count={110} />}
                 <div className="relative flex items-end gap-2">
-                  <motion.div className="absolute -left-12 top-0" animate={{ rotate: 360 }} transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}>
-                    <StarShape size={36} />
+                  <motion.div className="absolute left-0 top-0 sm:-left-12" animate={{ rotate: 360 }} transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}>
+                    <StarShape size={32} className="sm:h-9 sm:w-9" />
                   </motion.div>
-                  <motion.div className="absolute -right-10 top-10" animate={{ rotate: -360 }} transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}>
-                    <StarShape size={28} color="#ff9ecb" />
+                  <motion.div className="absolute right-0 top-10 sm:-right-10" animate={{ rotate: -360 }} transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}>
+                    <StarShape size={24} color="#ff9ecb" className="sm:h-7 sm:w-7" />
                   </motion.div>
                   <motion.div initial={{ y: 40, scale: 0.6 }} animate={{ y: [0, -14, 0], scale: 1 }} transition={{ y: { repeat: Infinity, duration: 1.6 }, scale: { type: 'spring' } }}>
                     <Character name={game.character} size={170} mood={result.won === false ? 'smile' : 'happy'} />
@@ -190,5 +191,6 @@ export default function GameShell({ game, children }) {
         </Button>
       </Modal>
     </div>
+    </MotionConfig>
   )
 }

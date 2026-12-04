@@ -165,7 +165,7 @@ export default function DrawingStudio({ onComplete }) {
           {tool === 'stamp' && (
             <div>
               <p className="mb-2 text-sm font-extrabold">Sticker</p>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 {STAMPS.map((s) => (
                   <button key={s} onClick={() => setStamp(s)} className={`grid h-10 w-10 place-items-center rounded-xl text-xl ${stamp === s ? 'bg-pink-500 text-white' : 'bg-violet-50'}`}>
                     {s}

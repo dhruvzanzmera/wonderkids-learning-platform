@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { ArrowRight, Check, RotateCcw, Trophy, X } from 'lucide-react'
 import Button from './Button'
 import Confetti from './Confetti'
@@ -58,6 +58,7 @@ export default function QuizRunner({ questions, title, character = 'owl', onFini
     const perfect = correct === qs.length
     const stars = correct === qs.length ? 3 : correct >= qs.length * 0.6 ? 2 : correct > 0 ? 1 : 0
     return (
+      <MotionConfig reducedMotion="user">
       <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="relative text-center">
         {stars >= 2 && <Confetti count={perfect ? 120 : 60} />}
         <motion.div animate={{ y: [0, -10, 0] }} transition={{ repeat: Infinity, duration: 2 }} className="mx-auto w-fit">
@@ -79,10 +80,12 @@ export default function QuizRunner({ questions, title, character = 'owl', onFini
           <RotateCcw size={18} /> Try again
         </Button>
       </motion.div>
+      </MotionConfig>
     )
   }
 
   return (
+    <MotionConfig reducedMotion="user">
     <div>
       <div className="mb-4 flex items-center justify-between text-sm font-extrabold text-ink-soft">
         <span>Question {index + 1} of {qs.length}</span>
@@ -110,9 +113,9 @@ export default function QuizRunner({ questions, title, character = 'owl', onFini
                   animate={isPicked && !isAnswer ? { x: [0, -8, 8, -6, 6, 0] } : isPicked ? { scale: [1, 1.06, 1] } : {}}
                   className={`flex items-center justify-between rounded-2xl px-5 py-4 text-left font-display text-lg font-medium ring-2 transition ${cls}`}
                 >
-                  <span className="flex items-center gap-3">
-                    <span className="grid h-8 w-8 place-items-center rounded-xl bg-violet-100 text-sm font-bold text-violet-600">{String.fromCharCode(65 + i)}</span>
-                    {opt}
+                  <span className="flex min-w-0 items-center gap-3">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-violet-100 text-sm font-bold text-violet-600">{String.fromCharCode(65 + i)}</span>
+                    <span className="break-words">{opt}</span>
                   </span>
                   {picked !== null && isAnswer && <Check className="text-emerald-500" />}
                   {isPicked && !isAnswer && <X className="text-rose-500" />}
@@ -137,5 +140,6 @@ export default function QuizRunner({ questions, title, character = 'owl', onFini
         )}
       </div>
     </div>
+    </MotionConfig>
   )
 }

@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
 import { Search, Trophy, Gamepad2 } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
@@ -44,16 +43,16 @@ export default function Games() {
       </PageHero>
 
       <section className="container-k mt-12">
+        <h2 className="sr-only">Available games</h2>
         <Reveal className="mb-8 flex flex-col gap-4 rounded-[28px] bg-white p-4 shadow-soft sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-2">
             {LEVELS.map((l) => (
               <button
                 key={l}
                 onClick={() => setLevel(l)}
-                className={`relative rounded-2xl px-4 py-2 font-display font-medium transition ${level === l ? 'text-white' : 'text-ink hover:bg-violet-50'}`}
+                className={`relative rounded-2xl px-4 py-2 font-display font-medium transition ${level === l ? 'bg-gradient-to-r from-orange-400 to-pink-500 text-white shadow-soft' : 'text-ink hover:bg-violet-50'}`}
               >
-                {level === l && <motion.span layoutId="game-filter" className="absolute inset-0 -z-0 rounded-2xl bg-gradient-to-r from-orange-400 to-pink-500" />}
-                <span className="relative">{l}</span>
+                {l}
               </button>
             ))}
           </div>
@@ -63,15 +62,13 @@ export default function Games() {
           </label>
         </Reveal>
 
-        <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
-            {list.map((g) => (
-              <motion.div key={g.id} layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }}>
-                <GameCard game={g} best={user?.progress.games[g.id]?.best} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {list.map((g) => (
+            <div key={g.id} className="wk-pop-in h-full">
+              <GameCard game={g} best={user?.progress.games[g.id]?.best} />
+            </div>
+          ))}
+        </div>
         {list.length === 0 && (
           <div className="flex flex-col items-center py-16 text-center">
             <Character name="owl" size={140} />

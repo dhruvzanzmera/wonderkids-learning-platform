@@ -1,28 +1,103 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Basic SEO -->
-    <title>WonderKids – Play, Learn & Explore! | Learning Games & Stories for Kids</title>
-    <meta name="description" content="WonderKids is a safe, ad-free learning world for kids aged 3–12 with fun educational games, read-aloud stories, bite-size lessons and creative drawing, coloring and music activities." />
-    <meta name="keywords" content="kids learning, educational games for kids, stories for kids, kids activities, learning website for children, maths for kids, science for kids, WonderKids" />
-    <meta name="author" content="WonderKids" />
-    <meta name="robots" content="index, follow" />
-    <meta name="theme-color" content="#ec4899" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
+  <!-- Primary SEO -->
+  <title>WonderKids – Play, Learn &amp; Explore! | Learning Games &amp; Stories for Kids</title>
+  <meta name="description"
+    content="WonderKids is a safe, ad-free learning world for kids aged 3–12 with fun educational games, read-aloud stories, bite-size lessons and creative drawing, coloring and music activities." />
+  <meta name="keywords"
+    content="kids learning, educational games for kids, stories for kids, kids activities, learning website for children, maths for kids, science for kids, WonderKids" />
+  <meta name="author" content="WonderKids" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#ec4899" />
+  <meta name="application-name" content="WonderKids" />
+  <meta name="apple-mobile-web-app-title" content="WonderKids" />
+  <link rel="canonical" href="https://wonderkids.fun/" />
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WonderKids" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://wonderkids.fun/" />
+  <meta property="og:title" content="WonderKids – Play, Learn &amp; Explore! | Learning Games &amp; Stories for Kids" />
+  <meta property="og:description"
+    content="Safe, ad-free educational games, read-aloud picture books, bite-size lessons and creative activities for kids aged 3–12." />
+  <meta property="og:image" content="https://wonderkids.fun/og-image.svg" />
+  <meta property="og:image:alt" content="WonderKids – Play, Learn &amp; Explore!" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WonderKids – Play, Learn &amp; Explore!" />
+  <meta name="twitter:description"
+    content="Safe, ad-free educational games, read-aloud stories, bite-size lessons and creative activities for kids aged 3–12." />
+  <meta name="twitter:image" content="https://wonderkids.fun/og-image.svg" />
+
+  <!-- Icons & PWA Manifest -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Non-render-blocking Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style"
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap"
+    onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap"
+      rel="stylesheet" />
+  </noscript>
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://wonderkids.fun/#website",
+            "url": "https://wonderkids.fun/",
+            "name": "WonderKids",
+            "description": "A safe, ad-free learning world for kids aged 3–12 with educational games, read-aloud stories, bite-size lessons and creative activities.",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "EducationalOrganization",
+            "@id": "https://wonderkids.fun/#org",
+            "name": "WonderKids",
+            "url": "https://wonderkids.fun/",
+            "logo": "https://wonderkids.fun/favicon.svg"
+          },
+          {
+            "@type": "WebApplication",
+            "name": "WonderKids Learning World",
+            "url": "https://wonderkids.fun/",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web",
+            "isAccessibleForFree": true,
+            "audience": {
+              "@type": "EducationalAudience",
+              "educationalRole": "student"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        ]
+      }
+    </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
 </html>

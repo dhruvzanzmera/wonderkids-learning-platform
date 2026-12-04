@@ -1,23 +1,41 @@
 import { useEffect, useRef, useState } from 'react'
-import { animate, useInView, useReducedMotion } from 'framer-motion'
+import { observeOnce } from '../utils/viewport'
 
-/* Counts from 0 to `value` once the number scrolls into view. */
-export default function CountUp({ value, duration = 1.4, suffix = '', className = '' }) {
+/* Counts from 0 to `value` once scrolled into view using a lightweight rAF loop. */
+export default function CountUp({ value, duration = 1.1, suffix = '', className = '' }) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-40px' })
-  const reduce = useReducedMotion()
   const target = Number(value) || 0
-  const [n, setN] = useState(0)
+  const [reduce] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
+  )
+  const [n, setN] = useState(reduce ? target : 0)
 
   useEffect(() => {
-    if (!inView || reduce) return
-    const controls = animate(0, target, { duration, ease: [0.22, 1, 0.36, 1], onUpdate: (v) => setN(Math.round(v)) })
-    return () => controls.stop()
-  }, [inView, target, duration, reduce])
+    if (reduce) {
+      setN(target)
+      return
+    }
+    let raf = 0
+    const stopObserve = observeOnce(ref.current, () => {
+      const start = performance.now()
+      const ms = duration * 1000
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / ms)
+        const eased = 1 - Math.pow(1 - t, 3)
+        setN(Math.round(eased * target))
+        if (t < 1) raf = requestAnimationFrame(step)
+      }
+      raf = requestAnimationFrame(step)
+    })
+    return () => {
+      stopObserve()
+      cancelAnimationFrame(raf)
+    }
+  }, [target, duration, reduce])
 
   return (
     <span ref={ref} className={`tabular-nums ${className}`}>
-      {(reduce ? target : n).toLocaleString()}
+      {n.toLocaleString()}
       {suffix}
     </span>
   )

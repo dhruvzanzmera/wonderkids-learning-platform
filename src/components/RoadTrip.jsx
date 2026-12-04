@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
 import { Character } from '../illustrations/characters'
 import { Rainbow } from '../illustrations/decor'
+import { useInViewport } from '../utils/viewport'
 
 /*
  * The WonderKids school bus: drives in, stops in the middle to honk,
@@ -69,16 +69,7 @@ export function SchoolBus(props) {
 }
 
 export default function RoadTrip() {
-  const ref = useRef(null)
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el || typeof IntersectionObserver === 'undefined') return
-    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { rootMargin: '100px' })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
+  const [ref, visible] = useInViewport(false)
 
   return (
     <div ref={ref} className={`wk-road relative h-44 overflow-hidden ${visible ? '' : 'wk-paused'}`} aria-hidden="true">

@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
 import { Mail, User, UserPlus, Check } from 'lucide-react'
 import AuthLayout from '../layouts/AuthLayout'
 import Button from '../components/Button'
@@ -74,10 +73,10 @@ export default function Register() {
           <span className="label-k">Choose your avatar</span>
           <div className="flex flex-wrap gap-3">
             {CHARACTER_KEYS.map((k) => (
-              <motion.button type="button" key={k} onClick={() => { update('avatar', k); mascot.flash('happy', `Yay! You picked ${CHARACTERS[k].name}!`) }} whileHover={{ y: -4 }} whileTap={{ scale: 0.9 }} className={`relative rounded-full ${v.avatar === k ? 'ring-4 ring-pink-400' : 'ring-2 ring-transparent'}`} aria-label={`Choose ${CHARACTERS[k].name} the ${CHARACTERS[k].species}`} aria-pressed={v.avatar === k}>
+              <button type="button" key={k} onClick={() => { update('avatar', k); mascot.flash('happy', `Yay! You picked ${CHARACTERS[k].name}!`) }} className={`relative rounded-full transition-transform duration-150 hover:-translate-y-1 active:scale-90 ${v.avatar === k ? 'ring-4 ring-pink-400' : 'ring-2 ring-transparent'}`} aria-label={`Choose ${CHARACTERS[k].name} the ${CHARACTERS[k].species}`} aria-pressed={v.avatar === k}>
                 <Avatar character={k} bg={CHARACTERS[k].bg} size={56} ring={false} />
                 {v.avatar === k && <span className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-pink-500 text-white"><Check size={12} /></span>}
-              </motion.button>
+              </button>
             ))}
           </div>
         </div>

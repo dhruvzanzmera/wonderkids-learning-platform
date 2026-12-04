@@ -50,7 +50,7 @@ export default function ActivityPage() {
               <Character name={activity.character} size={90} />
             </div>
           </div>
-          <div className="relative rounded-[32px] bg-white/70 p-3 backdrop-blur sm:p-6">
+          <div className="relative rounded-[32px] bg-white/95 p-3 sm:p-6">
             <Suspense fallback={<PageLoader compact label="Opening the activity…" />}>
               <Activity onComplete={onComplete} />
             </Suspense>

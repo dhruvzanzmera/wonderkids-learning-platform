@@ -126,7 +126,7 @@ export default function ColorMatch({ onComplete }) {
             </button>
           </div>
 
-          <div className="my-8 flex min-h-40 items-center justify-center gap-4">
+          <div className="my-6 flex min-h-36 flex-wrap items-center justify-center gap-2 sm:my-8 sm:min-h-40 sm:gap-4">
             {r.type === 'name' && (
               <motion.div animate={{ y: [0, -10, 0], rotate: [-4, 4, -4] }} transition={{ repeat: Infinity, duration: 2.4 }}>
                 <Thing color={hex(r.answer)} />
@@ -134,12 +134,12 @@ export default function ColorMatch({ onComplete }) {
             )}
             {r.type === 'mix' && (
               <>
-                <motion.div initial={{ x: -40 }} animate={{ x: 0 }}><Blob color={hex(r.a)} size={110} /></motion.div>
-                <Plus size={40} className="text-ink-soft" />
-                <motion.div initial={{ x: 40 }} animate={{ x: 0 }}><Blob color={hex(r.b)} size={110} /></motion.div>
-                <span className="font-display text-5xl text-ink-soft">=</span>
-                <div className="grid h-28 w-28 place-items-center rounded-full border-4 border-dashed border-violet-200">
-                  {picked ? <Blob color={hex(r.answer)} size={90} /> : <span className="font-display text-5xl text-violet-300">?</span>}
+                <motion.div initial={{ x: -40 }} animate={{ x: 0 }} className="[&_svg]:h-16 [&_svg]:w-16 sm:[&_svg]:h-28 sm:[&_svg]:w-28"><Blob color={hex(r.a)} size={110} /></motion.div>
+                <Plus size={28} className="shrink-0 text-ink-soft sm:h-10 sm:w-10" />
+                <motion.div initial={{ x: 40 }} animate={{ x: 0 }} className="[&_svg]:h-16 [&_svg]:w-16 sm:[&_svg]:h-28 sm:[&_svg]:w-28"><Blob color={hex(r.b)} size={110} /></motion.div>
+                <span className="font-display text-3xl text-ink-soft sm:text-5xl">=</span>
+                <div className="grid h-20 w-20 place-items-center rounded-full border-4 border-dashed border-violet-200 sm:h-28 sm:w-28 [&_svg]:h-16 [&_svg]:w-16 sm:[&_svg]:h-[90px] sm:[&_svg]:w-[90px]">
+                  {picked ? <Blob color={hex(r.answer)} size={90} /> : <span className="font-display text-4xl text-violet-300 sm:text-5xl">?</span>}
                 </div>
               </>
             )}

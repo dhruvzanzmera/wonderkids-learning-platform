@@ -77,23 +77,23 @@ export default function Xylophone({ onComplete }) {
 
   return (
     <div className="mx-auto max-w-4xl">
-      <div className="relative rounded-[36px] bg-gradient-to-b from-amber-700 to-amber-900 p-4 pb-8 shadow-card sm:p-8">
-        <div className="absolute inset-x-6 top-1/2 h-3 -translate-y-1/2 rounded-full bg-amber-950/40" />
-        <div className="relative flex items-center justify-center gap-1.5 sm:gap-3">
+      <div className="relative rounded-[28px] bg-gradient-to-b from-amber-700 to-amber-900 p-2.5 pb-5 shadow-card sm:rounded-[36px] sm:p-8">
+        <div className="absolute inset-x-4 top-1/2 h-3 -translate-y-1/2 rounded-full bg-amber-950/40 sm:inset-x-6" />
+        <div className="relative flex items-center justify-center gap-1 sm:gap-3">
           {BARS.map((b, i) => (
             <motion.button
               key={b.note}
               onPointerDown={() => hit(i)}
               animate={active === i ? { scaleY: 0.94, y: 4 } : { scaleY: 1, y: 0 }}
               transition={{ duration: 0.08 }}
-              className={`relative flex w-full max-w-20 flex-col items-center justify-between rounded-2xl bg-gradient-to-b ${b.color} py-3 text-white shadow-[0_6px_0_0_rgba(0,0,0,0.25)]`}
-              style={{ height: 260 - i * 18 }}
+              className={`relative flex min-w-0 flex-1 max-w-20 flex-col items-center justify-between rounded-xl bg-gradient-to-b ${b.color} py-2.5 text-white shadow-[0_6px_0_0_rgba(0,0,0,0.25)] sm:rounded-2xl sm:py-3`}
+              style={{ height: `clamp(96px, calc(120px + 11vw - ${i * 14}px), ${260 - i * 18}px)` }}
               aria-label={`Play note ${b.note}`}
             >
-              <span className="h-3 w-3 rounded-full bg-white/70" />
-              <span className="font-display text-xl font-bold sm:text-2xl">{b.note}</span>
+              <span className="h-2.5 w-2.5 rounded-full bg-white/70 sm:h-3 sm:w-3" />
+              <span className="font-display text-sm font-bold sm:text-xl md:text-2xl">{b.note}</span>
               <span className="hidden rounded-md bg-white/30 px-1.5 text-xs font-extrabold uppercase sm:block">{b.key}</span>
-              <span className="h-3 w-3 rounded-full bg-white/70" />
+              <span className="h-2.5 w-2.5 rounded-full bg-white/70 sm:h-3 sm:w-3" />
             </motion.button>
           ))}
         </div>

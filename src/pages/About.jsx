@@ -1,9 +1,9 @@
-import { motion } from 'framer-motion'
 import { Eye, Heart, Rocket, Shield, Sparkles, Users, Target, Lightbulb } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
 import Button from '../components/Button'
+import Floating from '../components/Floating'
 import { CHARACTERS, Character } from '../illustrations/characters'
 import { Rainbow } from '../illustrations/decor'
 
@@ -34,7 +34,7 @@ export default function About() {
         title={<>Where curiosity <span className="text-gradient">comes to play</span></>}
         subtitle="WonderKids is a joyful learning and entertainment platform for children aged 3–12, mixing play, stories and creativity into one magical world."
         character="lion"
-        bubble={[ 'Welcome to our world!', 'Meet my friends below!' ]}
+        bubble={['Welcome to our world!', 'Meet my friends below!']}
         gradient="from-amber-200 via-pink-100 to-sky-200"
       >
         <Button to="/register">
@@ -47,15 +47,15 @@ export default function About() {
           { icon: Target, title: 'Our Mission', text: 'To give every child a bright, safe and playful place to discover a love of learning — where mistakes are part of the fun and every small win is celebrated.', c: 'from-pink-200 to-orange-200', ch: 'rabbit' },
           { icon: Eye, title: 'Our Vision', text: 'A world where every child grows up curious, creative and kind — confident to explore big ideas and dream up new ones.', c: 'from-sky-200 to-violet-200', ch: 'owl' },
         ].map((b, i) => (
-          <Reveal key={b.title} delay={i * 0.1}>
-            <div className={`relative h-full overflow-hidden rounded-[40px] bg-gradient-to-br ${b.c} p-8 shadow-card sm:p-10`}>
+          <Reveal key={b.title} delay={i * 0.1} className="h-full">
+            <div className={`relative h-full overflow-hidden rounded-[36px] bg-gradient-to-br sm:rounded-[40px] ${b.c} p-6 pb-28 shadow-card sm:p-10 sm:pb-10 sm:pr-36`}>
               <span className="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-white text-pink-500 shadow-soft">
                 <b.icon size={26} />
               </span>
-              <h2 className="text-4xl font-bold">{b.title}</h2>
-              <p className="mt-3 max-w-md text-lg font-semibold text-ink-soft">{b.text}</p>
-              <div className="absolute -bottom-4 -right-4 opacity-90">
-                <Character name={b.ch} size={140} />
+              <h2 className="text-3xl font-bold sm:text-4xl">{b.title}</h2>
+              <p className="mt-3 max-w-md text-base font-semibold text-ink-soft sm:text-lg">{b.text}</p>
+              <div className="pointer-events-none absolute -bottom-3 -right-2 w-[115px] opacity-90 sm:-bottom-4 sm:-right-4 sm:w-[140px]">
+                <Character name={b.ch} size="100%" />
               </div>
             </div>
           </Reveal>
@@ -71,25 +71,25 @@ export default function About() {
               <p>Children collect stars for everything they do, level up from <b className="text-ink">Little Sprout</b> to <b className="text-ink">Galaxy Genius</b>, and unlock badges that celebrate effort — not just results.</p>
               <p>Everything runs right in the browser and is saved privately on your device, so there is nothing to install and no data leaves your home.</p>
             </div>
-            <div className="mt-8 grid grid-cols-3 gap-3">
+            <div className="mt-8 grid grid-cols-3 gap-2.5 sm:gap-3">
               {[
                 ['24', 'Lessons'],
                 ['6', 'Games'],
                 ['10', 'Badges'],
               ].map(([n, l]) => (
-                <div key={l} className="rounded-3xl bg-white p-4 text-center shadow-soft">
-                  <p className="font-display text-4xl font-bold text-gradient">{n}</p>
-                  <p className="text-sm font-extrabold text-ink-soft">{l}</p>
+                <div key={l} className="rounded-3xl bg-white p-3 text-center shadow-soft sm:p-4">
+                  <p className="font-display text-2xl font-bold text-gradient sm:text-4xl">{n}</p>
+                  <p className="text-xs font-extrabold text-ink-soft sm:text-sm">{l}</p>
                 </div>
               ))}
             </div>
           </div>
-          <Reveal className="relative mx-auto flex h-96 w-full max-w-lg items-end justify-center">
-            <div className="absolute bottom-0"><Rainbow size={460} /></div>
+          <Reveal className="relative mx-auto flex h-72 w-full max-w-lg items-end justify-center overflow-hidden sm:h-96">
+            <div className="absolute bottom-0 w-full max-w-[460px] [&_svg]:h-auto [&_svg]:w-full"><Rainbow size={460} /></div>
             {['girl', 'lion', 'boy'].map((c, i) => (
-              <motion.div key={c} className="relative -mx-4" animate={{ y: [0, -12, 0] }} transition={{ repeat: Infinity, duration: 3 + i * 0.5, delay: i * 0.3 }}>
-                <Character name={c} size={i === 1 ? 200 : 150} />
-              </motion.div>
+              <Floating key={c} className={`relative -mx-3 sm:-mx-4 ${i === 1 ? 'w-[38%] max-w-[200px]' : 'w-[29%] max-w-[150px]'}`} amplitude={12} duration={3 + i * 0.5} delay={i * 0.3} rotate={0}>
+                <Character name={c} size="100%" />
+              </Floating>
             ))}
           </Reveal>
         </div>
@@ -101,8 +101,8 @@ export default function About() {
           {PALS.map((p, i) => {
             const c = CHARACTERS[p.key]
             return (
-              <Reveal key={p.key} delay={i * 0.06} className={i === 0 ? 'sm:col-span-2 lg:col-span-1' : ''}>
-                <motion.div whileHover={{ y: -8, rotate: i % 2 ? 1.5 : -1.5 }} className="group flex h-full flex-col items-center rounded-[32px] bg-white p-5 text-center shadow-card ring-1 ring-white">
+              <Reveal key={p.key} delay={i * 0.05} className={`h-full ${i === 0 ? 'sm:col-span-2 lg:col-span-1' : ''}`}>
+                <div className={`group flex h-full flex-col items-center rounded-[32px] bg-white p-5 text-center shadow-card ring-1 ring-white transition-transform duration-200 hover:-translate-y-2 ${i % 2 ? 'hover:rotate-1' : 'hover:-rotate-1'}`}>
                   <div className={`relative mb-3 flex h-44 w-full items-end justify-center overflow-hidden rounded-[26px] bg-gradient-to-br ${c.bg}`}>
                     <span className="wk-dots-light absolute inset-0" />
                     <span className="absolute -bottom-8 left-1/2 h-20 w-40 -translate-x-1/2 rounded-full bg-white/40" />
@@ -111,7 +111,7 @@ export default function About() {
                   <h3 className="text-2xl font-semibold">{c.name} <span className="text-base font-medium text-ink-soft">the {c.species}</span></h3>
                   <p className="text-sm font-extrabold text-pink-500">{c.role}</p>
                   <p className="mt-2 text-sm font-semibold text-ink-soft">{p.text}</p>
-                </motion.div>
+                </div>
               </Reveal>
             )
           })}
@@ -122,7 +122,7 @@ export default function About() {
         <SectionHeading eyebrow="What we believe" title="Our values" />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {VALUES.map((v, i) => (
-            <Reveal key={v.title} delay={i * 0.08} className="rounded-[28px] bg-white p-6 shadow-soft">
+            <Reveal key={v.title} delay={i * 0.08} className="h-full rounded-[28px] bg-white p-6 shadow-soft">
               <span className={`mb-3 grid h-12 w-12 place-items-center rounded-2xl ${v.c}`}>
                 <v.icon size={22} />
               </span>

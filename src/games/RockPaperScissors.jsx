@@ -72,9 +72,9 @@ export default function RockPaperScissors({ onComplete }) {
   const renderHand = (move, side) => {
     const M = move ? MOVES[move] : null
     return (
-      <div className={`grid h-40 w-40 place-items-center rounded-[36px] bg-gradient-to-br ${M ? M.color : 'from-violet-100 to-violet-200'} ring-4 ring-white sm:h-48 sm:w-48`}>
+      <div className={`grid h-28 w-28 place-items-center rounded-[28px] bg-gradient-to-br ${M ? M.color : 'from-violet-100 to-violet-200'} ring-4 ring-white sm:h-44 sm:w-44 sm:rounded-[36px] [&_svg]:h-20 [&_svg]:w-20 sm:[&_svg]:h-28 sm:[&_svg]:w-28`}>
         {phase === 'shake' ? (
-          <motion.div animate={{ y: [0, -26, 0, -26, 0, -26, 0] }} transition={{ duration: 1 }}>
+          <motion.div animate={{ y: [0, -20, 0, -20, 0, -20, 0] }} transition={{ duration: 1 }}>
             <RockBuddy size={110} style={{ transform: side === 'right' ? 'scaleX(-1)' : undefined }} />
           </motion.div>
         ) : M ? (
@@ -82,7 +82,7 @@ export default function RockPaperScissors({ onComplete }) {
             <M.C size={120} />
           </motion.div>
         ) : (
-          <span className="font-display text-6xl font-bold text-violet-300">?</span>
+          <span className="font-display text-5xl font-bold text-violet-300 sm:text-6xl">?</span>
         )}
       </div>
     )
@@ -101,15 +101,15 @@ export default function RockPaperScissors({ onComplete }) {
       />
       <p className="mb-4 font-bold text-ink-soft">First to {TARGET} wins the match!</p>
 
-      <div className="grid items-center gap-4 sm:grid-cols-[1fr_auto_1fr]">
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
         <div className="flex flex-col items-center gap-2">
-          <span className="font-display text-xl">You</span>
+          <span className="font-display text-lg sm:text-xl">You</span>
           {renderHand(showMoves ? round.move : null, "left")}
         </div>
-        <div className="font-display text-4xl font-bold text-pink-400">
+        <div className="font-display text-2xl font-bold text-pink-400 sm:text-4xl">
           <AnimatePresence mode="wait">
             {phase === 'shake' ? (
-              <motion.span key="shake" initial={{ scale: 0 }} animate={{ scale: [0.6, 1.2, 1] }} exit={{ scale: 0 }} className="block text-2xl">
+              <motion.span key="shake" initial={{ scale: 0 }} animate={{ scale: [0.6, 1.15, 1] }} exit={{ scale: 0 }} className="block max-w-[90px] text-sm leading-tight sm:max-w-none sm:text-2xl">
                 Rock… Paper… Scissors!
               </motion.span>
             ) : (
@@ -120,8 +120,8 @@ export default function RockPaperScissors({ onComplete }) {
           </AnimatePresence>
         </div>
         <div className="flex flex-col items-center gap-2">
-          <span className="flex items-center gap-2 font-display text-xl">
-            <Bear size={36} /> Bruno
+          <span className="flex items-center gap-1.5 font-display text-lg sm:gap-2 sm:text-xl">
+            <Bear size={32} /> Bruno
           </span>
           {renderHand(showMoves ? round.bearMove : null, "right")}
         </div>
@@ -140,7 +140,7 @@ export default function RockPaperScissors({ onComplete }) {
         </AnimatePresence>
       </div>
 
-      <div className="mt-6 flex flex-wrap justify-center gap-3 sm:gap-5">
+      <div className="mx-auto mt-6 grid max-w-md grid-cols-3 gap-2 sm:flex sm:max-w-none sm:justify-center sm:gap-5">
         {Object.entries(MOVES).map(([key, m]) => (
           <motion.button
             key={key}
@@ -148,10 +148,10 @@ export default function RockPaperScissors({ onComplete }) {
             disabled={phase !== 'choose'}
             whileHover={{ y: -8, rotate: -3 }}
             whileTap={{ scale: 0.9 }}
-            className={`flex w-28 flex-col items-center rounded-[28px] bg-gradient-to-br ${m.color} p-3 shadow-[0_6px_0_0_rgba(59,42,90,0.15)] ring-4 ring-white transition disabled:opacity-50 sm:w-36`}
+            className={`flex w-full flex-col items-center rounded-[24px] bg-gradient-to-br ${m.color} p-2.5 shadow-[0_6px_0_0_rgba(59,42,90,0.15)] ring-4 ring-white transition disabled:opacity-50 sm:w-36 sm:rounded-[28px] sm:p-3 [&_svg]:h-14 [&_svg]:w-14 sm:[&_svg]:h-20 sm:[&_svg]:w-20`}
           >
             <m.C size={84} />
-            <span className="font-display text-lg font-semibold">{m.label}</span>
+            <span className="font-display text-base font-semibold sm:text-lg">{m.label}</span>
           </motion.button>
         ))}
       </div>

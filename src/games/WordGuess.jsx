@@ -136,13 +136,13 @@ export default function WordGuess({ onComplete }) {
             <span className="chip-k bg-sky-100 text-sky-700">{letters.length} letters</span>
             <span className="chip-k bg-rose-100 text-rose-700">{lives} balloons left</span>
           </div>
-          <div className="my-6 flex flex-wrap justify-center gap-2 md:justify-start">
+          <div className="my-6 flex flex-wrap justify-center gap-1.5 sm:gap-2 md:justify-start">
             {letters.map((l, i) => {
               const shown = guessed.includes(l) || status === 'lost'
               return (
                 <motion.div
                   key={`${index}-${i}`}
-                  className={`grid h-14 w-11 place-items-center rounded-2xl font-display text-3xl font-bold sm:h-16 sm:w-14 ${shown ? (guessed.includes(l) ? 'bg-white text-ink ring-4 ring-emerald-200' : 'bg-rose-100 text-rose-500') : 'bg-violet-100 text-transparent'}`}
+                  className={`grid h-12 w-9 place-items-center rounded-2xl font-display text-2xl font-bold sm:h-16 sm:w-14 sm:text-3xl ${shown ? (guessed.includes(l) ? 'bg-white text-ink ring-4 ring-emerald-200' : 'bg-rose-100 text-rose-500') : 'bg-violet-100 text-transparent'}`}
                   animate={shown ? { rotateX: [90, 0] } : {}}
                 >
                   {shown ? l : '_'}
@@ -166,7 +166,7 @@ export default function WordGuess({ onComplete }) {
         {status === 'playing' ? (
           <motion.div key="kb" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-8 space-y-2">
             {ROWS.map((row) => (
-              <div key={row} className="flex justify-center gap-1 sm:gap-2">
+              <div key={row} className="mx-auto flex max-w-xl justify-center gap-1 sm:gap-2">
                 {row.split('').map((k) => {
                   const used = guessed.includes(k)
                   const good = used && current.word.includes(k)
@@ -176,7 +176,7 @@ export default function WordGuess({ onComplete }) {
                       onClick={() => guess(k)}
                       disabled={used}
                       whileTap={{ scale: 0.85 }}
-                      className={`h-11 w-8 rounded-xl font-display text-lg font-bold transition sm:h-14 sm:w-12 sm:text-xl ${used ? (good ? 'bg-emerald-400 text-white' : 'bg-slate-200 text-slate-400') : 'bg-white text-ink shadow-[0_4px_0_0_#ddd6fe] ring-2 ring-violet-100 hover:-translate-y-0.5 hover:ring-pink-300'}`}
+                      className={`h-11 min-w-0 flex-1 max-w-10 rounded-xl px-0 font-display text-base font-bold transition sm:h-14 sm:max-w-12 sm:text-xl ${used ? (good ? 'bg-emerald-400 text-white' : 'bg-slate-200 text-slate-400') : 'bg-white text-ink shadow-[0_4px_0_0_#ddd6fe] ring-2 ring-violet-100 hover:-translate-y-0.5 hover:ring-pink-300'}`}
                     >
                       {k}
                     </motion.button>

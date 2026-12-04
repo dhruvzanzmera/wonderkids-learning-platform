@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
 import { ArrowLeft, Check, KeyRound, RotateCcw, Save, Trash, TriangleExclamationPoint, User } from 'lucide-react'
 import Avatar from '../components/Avatar'
 import Button from '../components/Button'
@@ -100,9 +99,9 @@ export default function Profile() {
             <Cloud size={110} className="absolute -left-4 top-3 opacity-80" />
             <Sparkle size={20} color="#fff" className="absolute right-6 top-6 animate-twinkle" />
             <Landscape className="absolute inset-x-0 bottom-0 h-14 w-full" />
-            <motion.div key={form.avatar} initial={{ y: 80, scale: 0.6 }} animate={{ y: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 14 }} className="relative -mb-1">
+            <div key={form.avatar} className="wk-pop-in relative -mb-1">
               <Character name={form.avatar} size={210} mood={pickedAt ? 'happy' : 'smile'} />
-            </motion.div>
+            </div>
             <span className="absolute bottom-3 left-3">
               <Avatar character={form.avatar} bg={form.avatarBg} size={56} />
             </span>
@@ -177,7 +176,7 @@ export default function Profile() {
 
           <Reveal className="rounded-[36px] bg-white p-6 shadow-card sm:p-8">
             <h2 className="mb-6 flex items-center gap-2 text-2xl font-semibold"><KeyRound className="text-violet-500" /> Change password</h2>
-            <form onSubmit={savePassword} noValidate className="grid gap-5 sm:grid-cols-3">
+            <form onSubmit={savePassword} noValidate className="grid gap-5 md:grid-cols-3">
               <FormField label="Current" id="p-cur" error={pwErrors.current}>
                 <PasswordInput id="p-cur" value={pw.current} onChange={(e) => setPw({ ...pw, current: e.target.value })} error={pwErrors.current} />
               </FormField>
@@ -187,7 +186,7 @@ export default function Profile() {
               <FormField label="Repeat new" id="p-rep" error={pwErrors.confirm}>
                 <PasswordInput id="p-rep" value={pw.confirm} onChange={(e) => setPw({ ...pw, confirm: e.target.value })} error={pwErrors.confirm} autoComplete="new-password" />
               </FormField>
-              <div className="sm:col-span-3">
+              <div className="md:col-span-3">
                 <Button type="submit" variant="sky"><KeyRound size={18} /> Update password</Button>
               </div>
             </form>
@@ -210,7 +209,7 @@ export default function Profile() {
             ? 'This removes your account, stars, scores and badges from this device forever.'
             : 'All your stars, game scores, lessons, stories and badges will be cleared. Your account stays.'}
         </p>
-        <div className="mt-6 flex gap-3">
+        <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row">
           <Button variant="secondary" className="flex-1" onClick={() => setConfirm(null)}>Cancel</Button>
           <Button variant="danger" className="flex-1" onClick={doConfirm}>{confirm === 'delete' ? 'Yes, delete' : 'Yes, reset'}</Button>
         </div>

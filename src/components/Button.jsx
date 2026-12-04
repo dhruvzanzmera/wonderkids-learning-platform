@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { cn } from '../utils/helpers'
 
@@ -18,38 +17,39 @@ const SIZES = {
   lg: 'px-8 py-4 text-lg rounded-3xl',
 }
 
-const MotionLink = motion.create(Link)
-
 export default function Button({ to, href, variant = 'primary', size = 'md', className, children, disabled, ...rest }) {
+  const interaction =
+    variant === 'ghost'
+      ? 'active:scale-[0.96]'
+      : 'hover:-translate-y-0.5 hover:scale-[1.02] active:translate-y-1 active:scale-[0.98] active:shadow-[0_2px_0_0_rgba(0,0,0,0.15)]'
+
   const classes = cn(
-    'inline-flex items-center justify-center gap-2 font-display font-semibold tracking-wide transition-[filter,box-shadow] select-none',
+    'inline-flex items-center justify-center gap-2 font-display font-semibold tracking-wide transition-[transform,filter,box-shadow] duration-150 select-none',
     'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-violet-300',
     VARIANTS[variant],
     SIZES[size],
+    interaction,
     disabled && 'opacity-50 pointer-events-none',
     className,
   )
-  const motionProps = variant === 'ghost'
-    ? { whileTap: { scale: 0.96 } }
-    : { whileHover: { y: -2, scale: 1.02 }, whileTap: { y: 4, scale: 0.98, boxShadow: '0 2px 0 0 rgba(0,0,0,0.15)' } }
 
   if (to) {
     return (
-      <MotionLink to={to} className={classes} {...motionProps} {...rest}>
+      <Link to={to} className={classes} {...rest}>
         {children}
-      </MotionLink>
+      </Link>
     )
   }
   if (href) {
     return (
-      <motion.a href={href} className={classes} {...motionProps} {...rest}>
+      <a href={href} className={classes} {...rest}>
         {children}
-      </motion.a>
+      </a>
     )
   }
   return (
-    <motion.button type="button" className={classes} disabled={disabled} {...motionProps} {...rest}>
+    <button type="button" className={classes} disabled={disabled} {...rest}>
       {children}
-    </motion.button>
+    </button>
   )
 }

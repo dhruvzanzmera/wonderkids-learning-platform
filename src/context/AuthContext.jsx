@@ -22,7 +22,7 @@ function loadUsers() {
 
 function normalize(user) {
   if (!user) return null
-  return { ...user, progress: { ...emptyProgress(), ...(user.progress || {}) } }
+  return { ...user, progress: { ...emptyProgress(), ...user.progress } }
 }
 
 export function AuthProvider({ children }) {

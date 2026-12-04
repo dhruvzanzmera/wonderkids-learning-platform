@@ -89,7 +89,7 @@ export default function Footer() {
                     placeholder="parent@email.com"
                     className="min-w-0 flex-1 bg-transparent px-3 font-semibold text-white placeholder:text-violet-300 outline-none"
                   />
-                  <button type="submit" className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-orange-400 to-pink-500 px-4 py-2 font-display font-semibold transition hover:brightness-110">
+                  <button type="submit" className="flex shrink-0 items-center gap-1.5 rounded-xl bg-gradient-to-r from-orange-400 to-pink-500 px-4 py-2 font-display font-semibold transition hover:brightness-110">
                     <Send size={16} /> Join
                   </button>
                 </div>
@@ -99,7 +99,7 @@ export default function Footer() {
             <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
               {COLUMNS.map((col) => (
                 <div key={col.title}>
-                  <h4 className="mb-4 font-display text-lg text-pink-200">{col.title}</h4>
+                  <h2 className="mb-4 font-display text-lg text-pink-200">{col.title}</h2>
                   <ul className="space-y-2.5">
                     {col.links.map((l) => (
                       <li key={l.to}>
@@ -112,10 +112,18 @@ export default function Footer() {
                 </div>
               ))}
               <div className="col-span-2 sm:col-span-3">
-                <h4 className="mb-3 font-display text-lg text-pink-200">Say hello</h4>
+                <h2 className="mb-3 font-display text-lg text-pink-200">Say hello</h2>
                 <ul className="flex flex-wrap gap-x-6 gap-y-2.5 font-semibold text-violet-100">
-                  <li className="flex items-center gap-2"><Mail size={16} /> hello@wonderkids.fun</li>
-                  <li className="flex items-center gap-2"><Phone size={16} /> +1 (555) 012-3456</li>
+                  <li>
+                    <a href="mailto:hello@wonderkids.fun" className="flex items-center gap-2 transition hover:text-white hover:underline">
+                      <Mail size={16} /> hello@wonderkids.fun
+                    </a>
+                  </li>
+                  <li>
+                    <a href="tel:+15550123456" className="flex items-center gap-2 transition hover:text-white hover:underline">
+                      <Phone size={16} /> +1 (555) 012-3456
+                    </a>
+                  </li>
                   <li className="flex items-center gap-2"><MapPin size={16} /> Rainbow Lane 7</li>
                 </ul>
               </div>

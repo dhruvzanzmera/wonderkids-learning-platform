@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe4f1" />
+      <stop offset="0.5" stop-color="#fffaf2" />
+      <stop offset="1" stop-color="#dff3ff" />
+    </linearGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fb923c" />
+      <stop offset="1" stop-color="#ec4899" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <circle cx="150" cy="120" r="140" fill="#fbcfe8" opacity="0.45" />
+  <circle cx="1060" cy="510" r="180" fill="#bae6fd" opacity="0.5" />
+  <rect x="100" y="135" width="96" height="96" rx="28" fill="url(#badge)" />
+  <path d="M148 153l8.4 17.1 18.9 2.7-13.7 13.3 3.2 18.8-16.8-8.9-16.8 8.9 3.2-18.8-13.7-13.3 18.9-2.7z" fill="#fff7d6" stroke="#fff" stroke-width="3" stroke-linejoin="round" />
+  <text x="220" y="204" font-family="Fredoka, ui-rounded, system-ui, sans-serif" font-size="68" font-weight="700" fill="#3b2a5a">
+    Wonder<tspan fill="#ec4899">Kids</tspan>
+  </text>
+  <text x="100" y="315" font-family="Fredoka, ui-rounded, system-ui, sans-serif" font-size="72" font-weight="700" fill="#3b2a5a">
+    Play, Learn &amp; Explore!
+  </text>
+  <text x="100" y="385" font-family="Nunito, system-ui, sans-serif" font-size="32" font-weight="700" fill="#6b5b86">
+    Safe, ad-free educational games, read-aloud stories &amp; lessons for kids aged 3–12.
+  </text>
+  <rect x="100" y="450" width="210" height="58" rx="29" fill="#fce7f3" />
+  <text x="205" y="488" text-anchor="middle" font-family="Nunito, system-ui, sans-serif" font-size="24" font-weight="800" fill="#db2777">6 Learning Worlds</text>
+  <rect x="330" y="450" width="180" height="58" rx="29" fill="#e0f2fe" />
+  <text x="420" y="488" text-anchor="middle" font-family="Nunito, system-ui, sans-serif" font-size="24" font-weight="800" fill="#0284c7">6 Fun Games</text>
+  <rect x="530" y="450" width="220" height="58" rx="29" fill="#fef3c7" />
+  <text x="640" y="488" text-anchor="middle" font-family="Nunito, system-ui, sans-serif" font-size="24" font-weight="800" fill="#d97706">Read-Aloud Books</text>
+  <rect x="770" y="450" width="210" height="58" rx="29" fill="#dcfce7" />
+  <text x="875" y="488" text-anchor="middle" font-family="Nunito, system-ui, sans-serif" font-size="24" font-weight="800" fill="#15803d">100% Free &amp; Safe</text>
+</svg>

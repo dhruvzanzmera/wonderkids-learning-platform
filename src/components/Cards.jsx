@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
 import { ArrowRight, Clock, Play, BookOpen, CircleCheck, Star as StarIcon } from 'lucide-react'
 import { SceneArt } from '../illustrations/scenes'
 import { SubjectArt } from '../illustrations/subjects'
@@ -8,14 +7,15 @@ import { ActivityArt } from '../illustrations/activityArt'
 import { Cloud, Star } from '../illustrations/decor'
 import Icon from './Icon'
 import ProgressRing from './ProgressRing'
+import { useInViewport } from '../utils/viewport'
 
-const hover = { y: -10 }
-const spring = { type: 'spring', stiffness: 300, damping: 20 }
+const cardLift = 'h-full transition-transform duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] hover:-translate-y-2.5'
 
 export function SubjectCard({ subject, progress }) {
+  const [ref, visible] = useInViewport(false)
   const pct = progress != null ? Math.round((progress / subject.lessons.length) * 100) : null
   return (
-    <motion.div whileHover={hover} transition={spring} className="h-full">
+    <div ref={ref} className={`${cardLift} ${visible ? '' : 'wk-paused'}`}>
       <Link to={`/learn/${subject.id}`} className="group relative flex h-full flex-col overflow-hidden rounded-[34px] bg-white p-4 shadow-card ring-1 ring-white">
         <div className={`relative mb-4 flex h-44 items-end justify-center overflow-hidden rounded-[26px] bg-gradient-to-br ${subject.gradient}`}>
           <span className="wk-dots-light absolute inset-0" />
@@ -48,13 +48,14 @@ export function SubjectCard({ subject, progress }) {
           </span>
         </div>
       </Link>
-    </motion.div>
+    </div>
   )
 }
 
 export function GameCard({ game, best }) {
+  const [ref, visible] = useInViewport(false)
   return (
-    <motion.div whileHover={hover} transition={spring} className="h-full">
+    <div ref={ref} className={`${cardLift} ${visible ? '' : 'wk-paused'}`}>
       <div className="group flex h-full flex-col overflow-hidden rounded-[34px] bg-white shadow-card ring-1 ring-white">
         <div className={`wk-shine relative flex h-52 items-end justify-center overflow-hidden bg-gradient-to-br ${game.gradient}`}>
           <span className="wk-dots-light absolute inset-0" />
@@ -64,10 +65,10 @@ export function GameCard({ game, best }) {
           <div className="relative h-full w-full px-5 pb-1 pt-11 transition-transform duration-500 ease-[cubic-bezier(.34,1.56,.64,1)] group-hover:-translate-y-1 group-hover:scale-105">
             <GameArt game={game.id} className="h-full w-full" />
           </div>
-          <span className="chip-k absolute left-4 top-4 bg-white/90 text-ink shadow-soft">
+          <span className="chip-k absolute left-4 top-4 bg-white/95 text-ink shadow-soft">
             <Icon name={game.icon} size={14} /> {game.skill}
           </span>
-          <span className="chip-k absolute right-4 top-4 bg-ink/80 text-white backdrop-blur">{game.difficulty}</span>
+          <span className="chip-k absolute right-4 top-4 bg-ink/90 text-white">{game.difficulty}</span>
         </div>
         <div className="flex flex-1 flex-col p-5">
           <h3 className="text-xl font-semibold">{game.title}</h3>
@@ -85,14 +86,15 @@ export function GameCard({ game, best }) {
           </Link>
         </div>
       </div>
-    </motion.div>
+    </div>
   )
 }
 
 /* Picture-book cover: illustrated front, rounded spine and stacked page edges. */
 export function StoryCard({ story, read }) {
+  const [ref, visible] = useInViewport(false)
   return (
-    <motion.div whileHover={{ y: -10, rotate: -1 }} transition={spring} className="h-full">
+    <div ref={ref} className={`${cardLift} hover:-rotate-1 ${visible ? '' : 'wk-paused'}`}>
       <Link to={`/stories/${story.id}`} className="group flex h-full flex-col">
         <div className="relative mx-2">
           {/* page edges */}
@@ -100,14 +102,14 @@ export function StoryCard({ story, read }) {
           <span className="absolute inset-y-1.5 -right-1 w-full rounded-r-[24px] bg-white shadow-soft" />
           {/* cover */}
           <div className="relative aspect-[4/4.6] overflow-hidden rounded-r-[26px] rounded-l-lg shadow-card transition-shadow duration-300 group-hover:shadow-[0_30px_50px_-20px_rgb(59_42_90/0.45)]">
-            <SceneArt scene={story.scene} className="absolute inset-0 h-full w-full transition duration-700 group-hover:scale-110" />
+            <SceneArt scene={story.scene} className="absolute inset-0 h-full w-full transition duration-700 group-hover:scale-105" />
             <span className="absolute inset-y-0 left-0 w-5 bg-gradient-to-r from-black/25 via-white/20 to-transparent" />
             <span className="absolute inset-y-0 left-5 w-px bg-black/10" />
-            <div className="absolute inset-x-4 top-4 rounded-2xl bg-white/90 px-3 py-2 text-center shadow-soft backdrop-blur">
+            <div className="absolute inset-x-4 top-4 rounded-2xl bg-white/95 px-3 py-2 text-center shadow-soft">
               <p className="font-display text-lg font-semibold leading-tight text-ink">{story.title}</p>
               <p className="text-[11px] font-extrabold uppercase tracking-widest text-pink-500">A WonderKids Story</p>
             </div>
-            <span className="chip-k absolute bottom-3 left-7 bg-white/90 text-ink shadow-soft">{story.category}</span>
+            <span className="chip-k absolute bottom-3 left-7 bg-white/95 text-ink shadow-soft">{story.category}</span>
             {read && (
               <span className="chip-k absolute bottom-3 right-3 bg-emerald-500 text-white">
                 <CircleCheck size={12} /> Read
@@ -128,13 +130,14 @@ export function StoryCard({ story, read }) {
           </div>
         </div>
       </Link>
-    </motion.div>
+    </div>
   )
 }
 
 export function ActivityCard({ activity, count }) {
+  const [ref, visible] = useInViewport(false)
   return (
-    <motion.div whileHover={hover} transition={spring} className="h-full">
+    <div ref={ref} className={`${cardLift} ${visible ? '' : 'wk-paused'}`}>
       <Link to={`/activities/${activity.id}`} className="group relative flex h-full flex-col overflow-hidden rounded-[34px] bg-white p-4 shadow-card ring-1 ring-white">
         <div className={`relative mb-4 h-48 overflow-hidden rounded-[26px] bg-gradient-to-br ${activity.gradient}`}>
           <span className="wk-dots-light absolute inset-0" />
@@ -158,6 +161,6 @@ export function ActivityCard({ activity, count }) {
           </span>
         </div>
       </Link>
-    </motion.div>
+    </div>
   )
 }

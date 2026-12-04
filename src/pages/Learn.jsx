@@ -44,7 +44,7 @@ export default function Learn() {
         <Reveal className="relative overflow-hidden rounded-[36px] bg-white p-6 shadow-card ring-1 ring-white sm:p-8">
           <div className="wk-blob pointer-events-none absolute -right-16 -top-16 h-56 w-56 bg-violet-100" />
           <div className="relative grid items-center gap-8 lg:grid-cols-[auto_1fr]">
-            <div className="flex items-center gap-5">
+            <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:gap-5 sm:text-left">
               <ProgressRing value={(done / TOTAL_LESSONS) * 100} size={132} stroke={13} from="#a78bfa" to="#ec4899">
                 <span>
                   <span className="block font-display text-3xl font-bold leading-none">{done}</span>
@@ -53,13 +53,13 @@ export default function Learn() {
               </ProgressRing>
               <div>
                 <p className="text-xs font-extrabold uppercase tracking-widest text-pink-500">My learning dashboard</p>
-                <h2 className="text-3xl font-semibold">{user ? `${user.name.split(' ')[0]}’s journey` : 'Your journey starts here'}</h2>
+                <h2 className="text-2xl font-semibold sm:text-3xl">{user ? `${user.name.split(' ')[0]}’s journey` : 'Your journey starts here'}</h2>
                 <p className="mt-1 max-w-xs text-sm font-semibold text-ink-soft">
                   {user ? (done ? 'Wonderful progress! Pick up where you left off below.' : 'Choose any world below to finish your first lesson.') : 'Create a free account to save lessons and see your progress grow.'}
                 </p>
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-3">
               {SUBJECTS.map((s) => {
                 const n = user ? (user.progress.lessons[s.id] || []).length : 0
                 return (
@@ -82,7 +82,7 @@ export default function Learn() {
       <section className="container-k mt-12">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {SUBJECTS.map((s, i) => (
-            <Reveal key={s.id} delay={i * 0.06}>
+            <Reveal key={s.id} delay={i * 0.06} className="h-full">
               <SubjectCard subject={s} progress={user ? (user.progress.lessons[s.id] || []).length : null} />
             </Reveal>
           ))}
@@ -97,7 +97,7 @@ export default function Learn() {
             { icon: GraduationCap, title: 'Mark it learned', text: 'Tap “I learned this!” to collect 20 stars and fill up your progress bar.', c: 'bg-violet-100 text-violet-600' },
             { icon: Target, title: 'Take the quiz', text: 'Answer five friendly questions. Get them all right to unlock the Quiz Whiz badge!', c: 'bg-pink-100 text-pink-600' },
           ].map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.1} className="rounded-[32px] bg-white p-7 shadow-card">
+            <Reveal key={s.title} delay={i * 0.1} className="h-full rounded-[32px] bg-white p-7 shadow-card">
               <span className={`mb-4 grid h-14 w-14 place-items-center rounded-2xl ${s.c}`}>
                 <s.icon size={26} />
               </span>

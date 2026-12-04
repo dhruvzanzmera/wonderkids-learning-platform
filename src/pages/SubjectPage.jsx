@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { motion } from 'framer-motion'
 import { ArrowLeft, CircleCheck, Lightbulb, Sparkles, Volume2, Square, BookOpen, Brain } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
@@ -82,7 +81,7 @@ export default function SubjectPage() {
             <ArrowLeft size={18} /> All subjects
           </Link>
           {user && (
-            <div className="w-56 rounded-2xl bg-white/80 px-4 py-2">
+            <div className="w-full max-w-[240px] rounded-2xl bg-white/80 px-4 py-2">
               <div className="flex justify-between text-xs font-extrabold">
                 <span>{done.length}/{subject.lessons.length} lessons</span>
                 {quizBest && <span>Quiz best {quizBest.best}/{quizBest.total}</span>}
@@ -101,12 +100,11 @@ export default function SubjectPage() {
           {subject.lessons.map((l, i) => {
             const isDone = done.includes(l.id)
             return (
-              <Reveal key={l.id} delay={i * 0.06}>
-                <motion.button
+              <Reveal key={l.id} delay={i * 0.06} className="h-full">
+                <button
+                  type="button"
                   onClick={() => setActive(l.id)}
-                  whileHover={{ y: -6 }}
-                  whileTap={{ scale: 0.98 }}
-                  className={`flex h-full w-full flex-col rounded-[28px] bg-white p-5 text-left shadow-card ring-4 ${isDone ? 'ring-emerald-200' : 'ring-white'}`}
+                  className={`flex h-full w-full flex-col rounded-[28px] bg-white p-5 text-left shadow-card ring-4 transition-transform duration-150 hover:-translate-y-1.5 active:scale-[0.98] ${isDone ? 'ring-emerald-200' : 'ring-white'}`}
                 >
                   <div className="mb-3 flex items-center justify-between">
                     <span className={`grid h-11 w-11 place-items-center rounded-2xl font-display text-lg font-bold ${subject.soft}`}>{i + 1}</span>
@@ -119,7 +117,7 @@ export default function SubjectPage() {
                   <h3 className="text-xl font-semibold">{l.title}</h3>
                   <p className="mt-1 flex-1 text-sm font-semibold text-ink-soft">{l.summary}</p>
                   <span className="mt-4 font-display text-sm font-semibold text-pink-500">{isDone ? 'Read again →' : 'Start lesson →'}</span>
-                </motion.button>
+                </button>
               </Reveal>
             )
           })}
@@ -127,15 +125,15 @@ export default function SubjectPage() {
       </section>
 
       <section className="container-k mt-16">
-        <Reveal className="grid gap-8 rounded-[40px] bg-white p-6 shadow-card sm:p-10 lg:grid-cols-[260px_1fr]">
+        <Reveal className="grid gap-8 rounded-[32px] bg-white p-5 shadow-card sm:rounded-[40px] sm:p-10 lg:grid-cols-[260px_1fr]">
           <div className="text-center lg:text-left">
             <span className={`mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl text-white lg:mx-0 ${subject.accent}`}>
               <Brain size={26} />
             </span>
             <h2 className="text-3xl font-semibold">{subject.title} Quiz</h2>
             <p className="mt-2 font-semibold text-ink-soft">Five questions. Earn 10 stars for every right answer!</p>
-            <div className="mx-auto mt-4 w-fit lg:mx-0">
-              <Character name={subject.character} size={150} />
+            <div className="mx-auto mt-4 w-[110px] sm:w-[150px] lg:mx-0">
+              <Character name={subject.character} size="100%" />
             </div>
           </div>
           <QuizRunner key={subject.id} questions={subject.quiz} title={subject.title} character={subject.character} onFinish={onQuizFinish} />
@@ -162,10 +160,10 @@ export default function SubjectPage() {
             </div>
             <ul className="space-y-3">
               {lesson.points.map((p, i) => (
-                <motion.li key={i} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 + i * 0.1 }} className="flex gap-3 rounded-2xl bg-violet-50/70 p-3">
+                <li key={i} className="wk-pop-in flex gap-3 rounded-2xl bg-violet-50/70 p-3" style={{ animationDelay: `${0.06 + i * 0.06}s` }}>
                   <Sparkles size={20} className="mt-0.5 shrink-0 text-pink-500" />
                   <span className="font-semibold">{p}</span>
-                </motion.li>
+                </li>
               ))}
             </ul>
             <div className="mt-4 flex gap-3 rounded-2xl bg-amber-50 p-4 ring-2 ring-amber-100">

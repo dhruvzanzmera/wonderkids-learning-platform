@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://wonderkids.fun/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://wonderkids.fun/learn</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://wonderkids.fun/games</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://wonderkids.fun/stories</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://wonderkids.fun/activities</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://wonderkids.fun/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://wonderkids.fun/contact</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+
+  <!-- Subjects -->
+  <url><loc>https://wonderkids.fun/learn/math</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://wonderkids.fun/learn/science</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://wonderkids.fun/learn/english</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://wonderkids.fun/learn/animals</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://wonderkids.fun/learn/geography</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://wonderkids.fun/learn/gk</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <!-- Games -->
+  <url><loc>https://wonderkids.fun/games/memory-match</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://wonderkids.fun/games/number-quiz</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://wonderkids.fun/games/word-guess</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://wonderkids.fun/games/rock-paper-scissors</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://wonderkids.fun/games/color-match</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://wonderkids.fun/games/jigsaw</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <!-- Stories -->
+  <url><loc>https://wonderkids.fun/stories/leo-lost-roar</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://wonderkids.fun/stories/bella-moon-carrot</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://wonderkids.fun/stories/dex-volcano</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://wonderkids.fun/stories/ollie-night-sky</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://wonderkids.fun/stories/bruno-honey</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://wonderkids.fun/stories/rainbow-race</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+
+  <!-- Activities -->
+  <url><loc>https://wonderkids.fun/activities/drawing</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://wonderkids.fun/activities/coloring</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://wonderkids.fun/activities/brain-quiz</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://wonderkids.fun/activities/slide-puzzle</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://wonderkids.fun/activities/story-maker</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://wonderkids.fun/activities/music</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+</urlset>

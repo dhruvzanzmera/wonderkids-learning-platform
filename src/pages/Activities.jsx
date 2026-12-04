@@ -35,7 +35,7 @@ export default function Activities() {
         <SectionHeading eyebrow="Pick an activity" title="What shall we do today?" subtitle="Every finished activity earns 10 stars for logged-in explorers." />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {ACTIVITIES.map((a, i) => (
-            <Reveal key={a.id} delay={i * 0.06}>
+            <Reveal key={a.id} delay={i * 0.06} className="h-full">
               <ActivityCard activity={a} count={user?.progress.activities[a.id]} />
             </Reveal>
           ))}

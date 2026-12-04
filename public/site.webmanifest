@@ -1,0 +1,17 @@
+{
+  "name": "WonderKids – Play, Learn & Explore!",
+  "short_name": "WonderKids",
+  "description": "A safe, ad-free learning world for kids aged 3–12 with educational games, read-aloud stories, bite-size lessons and creative activities.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffaf2",
+  "theme_color": "#ec4899",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

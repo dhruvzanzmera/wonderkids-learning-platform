@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowLeft, KeyRound, Mail, Send, ShieldCheck } from 'lucide-react'
 import AuthLayout from '../layouts/AuthLayout'
 import Button from '../components/Button'
@@ -67,47 +66,45 @@ export default function ForgotPassword() {
         ))}
       </div>
       {error && <p className="mb-4 rounded-2xl bg-rose-50 px-4 py-3 text-sm font-bold text-rose-600 ring-1 ring-rose-200" role="alert">{error}</p>}
-      <AnimatePresence mode="wait">
-        {step === 0 && (
-          <motion.form key="s0" onSubmit={sendCode} noValidate initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} className="space-y-5">
-            <FormField label="Your account email" id="f-email">
-              <div className="relative">
-                <Mail size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-soft" />
-                <input id="f-email" {...mascot.field('email')} type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="input-k pl-11" autoComplete="email" />
-              </div>
-            </FormField>
-            <Button type="submit" size="lg" className="w-full"><Send size={18} /> Send reset code</Button>
-          </motion.form>
-        )}
-        {step === 1 && (
-          <motion.form key="s1" onSubmit={checkCode} noValidate initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} className="space-y-5">
-            <p className="rounded-2xl bg-sky-50 p-4 text-sm font-semibold text-sky-800">
-              We “sent” a 6-digit code to <b>{email}</b>. Since this is a demo without email, the code is shown in the notification: <b>{sentCode}</b>
-            </p>
-            <FormField label="Enter the 6-digit code" id="f-code">
-              <div className="relative">
-                <ShieldCheck size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-soft" />
-                <input id="f-code" {...mascot.field('code')} inputMode="numeric" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} placeholder="123456" className="input-k pl-11 font-display text-xl tracking-[0.4em]" />
-              </div>
-            </FormField>
-            <div className="flex gap-3">
-              <Button variant="secondary" onClick={() => { setStep(0); setError('') }}><ArrowLeft size={18} /> Back</Button>
-              <Button type="submit" className="flex-1">Verify code</Button>
+      {step === 0 && (
+        <form key="s0" onSubmit={sendCode} noValidate className="wk-pop-in space-y-5">
+          <FormField label="Your account email" id="f-email">
+            <div className="relative">
+              <Mail size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-soft" />
+              <input id="f-email" {...mascot.field('email')} type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="input-k pl-11" autoComplete="email" />
             </div>
-          </motion.form>
-        )}
-        {step === 2 && (
-          <motion.form key="s2" onSubmit={save} noValidate initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} className="space-y-5">
-            <FormField label="New password" id="f-pw">
-              <PasswordInput id="f-pw" {...mascot.password('password')} value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="new-password" />
-            </FormField>
-            <FormField label="Repeat new password" id="f-pw2">
-              <PasswordInput id="f-pw2" {...mascot.password('password2')} value={pw2} onChange={(e) => setPw2(e.target.value)} autoComplete="new-password" />
-            </FormField>
-            <Button type="submit" size="lg" variant="green" className="w-full"><KeyRound size={18} /> Save new password</Button>
-          </motion.form>
-        )}
-      </AnimatePresence>
+          </FormField>
+          <Button type="submit" size="lg" className="w-full"><Send size={18} /> Send reset code</Button>
+        </form>
+      )}
+      {step === 1 && (
+        <form key="s1" onSubmit={checkCode} noValidate className="wk-pop-in space-y-5">
+          <p className="rounded-2xl bg-sky-50 p-4 text-sm font-semibold text-sky-800">
+            We “sent” a 6-digit code to <b>{email}</b>. Since this is a demo without email, the code is shown in the notification: <b>{sentCode}</b>
+          </p>
+          <FormField label="Enter the 6-digit code" id="f-code">
+            <div className="relative">
+              <ShieldCheck size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-soft" />
+              <input id="f-code" {...mascot.field('code')} inputMode="numeric" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))} placeholder="123456" className="input-k pl-11 font-display text-xl tracking-[0.4em]" />
+            </div>
+          </FormField>
+          <div className="flex gap-3">
+            <Button variant="secondary" onClick={() => { setStep(0); setError('') }}><ArrowLeft size={18} /> Back</Button>
+            <Button type="submit" className="flex-1">Verify code</Button>
+          </div>
+        </form>
+      )}
+      {step === 2 && (
+        <form key="s2" onSubmit={save} noValidate className="wk-pop-in space-y-5">
+          <FormField label="New password" id="f-pw">
+            <PasswordInput id="f-pw" {...mascot.password('password')} value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="new-password" />
+          </FormField>
+          <FormField label="Repeat new password" id="f-pw2">
+            <PasswordInput id="f-pw2" {...mascot.password('password2')} value={pw2} onChange={(e) => setPw2(e.target.value)} autoComplete="new-password" />
+          </FormField>
+          <Button type="submit" size="lg" variant="green" className="w-full"><KeyRound size={18} /> Save new password</Button>
+        </form>
+      )}
       <p className="mt-6 text-center font-semibold text-ink-soft">
         Remembered it? <Link to="/login" className="font-extrabold text-pink-500 hover:underline">Back to log in</Link>
       </p>

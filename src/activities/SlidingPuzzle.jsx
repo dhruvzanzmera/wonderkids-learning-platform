@@ -82,7 +82,7 @@ export default function SlidingPuzzle({ onComplete }) {
               transition={{ type: 'spring', stiffness: 500, damping: 35 }}
               onClick={() => tap(board.indexOf(v))}
               whileTap={{ scale: 0.94 }}
-              className={`grid place-items-center rounded-2xl bg-gradient-to-br ${TILE_COLORS[v]} font-display text-5xl font-bold text-white shadow-[0_6px_0_0_rgba(59,42,90,0.2)]`}
+              className={`grid place-items-center rounded-2xl bg-gradient-to-br ${TILE_COLORS[v]} font-display text-3xl font-bold text-white shadow-[0_6px_0_0_rgba(59,42,90,0.2)] sm:text-5xl`}
             >
               {v}
             </motion.button>

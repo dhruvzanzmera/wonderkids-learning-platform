@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { Character } from '../illustrations/characters'
 import { Cloud, Rainbow, Star, Sparkle, Landscape, Balloon } from '../illustrations/decor'
 import Floating from '../components/Floating'
@@ -12,7 +11,7 @@ export default function AuthLayout({ title, subtitle, character = 'owl', mood = 
   return (
     <section className="container-k py-8 sm:py-12">
       <div className="mx-auto grid max-w-6xl overflow-hidden rounded-[44px] bg-white shadow-card ring-1 ring-white lg:grid-cols-[1fr_1.05fr]">
-        <div className="relative hidden min-h-[640px] flex-col overflow-hidden bg-gradient-to-br from-violet-300 via-pink-200 to-amber-200 bg-animated p-10 lg:flex">
+        <div className="relative hidden min-h-[640px] flex-col overflow-hidden bg-gradient-to-br from-violet-300 via-pink-200 to-amber-200 p-10 lg:flex">
           <div className="wk-dots-light pointer-events-none absolute inset-0" />
           <div className="wk-blob pointer-events-none absolute -right-20 top-24 h-72 w-72 bg-white/30" />
           <Cloud size={160} className="absolute -left-8 top-8 opacity-90" />
@@ -39,7 +38,7 @@ export default function AuthLayout({ title, subtitle, character = 'owl', mood = 
           </div>
           <Landscape className="pointer-events-none absolute inset-x-0 bottom-0 h-20 w-full" />
         </div>
-        <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }} className="relative p-6 sm:p-10 lg:p-12">
+        <div className="wk-pop-in relative p-6 sm:p-10 lg:p-12">
           <div className="mb-4 flex items-end gap-3 lg:hidden">
             <Character name={character} size={96} mood={mood} />
             {say && <SpeechBubble text={say} />}
@@ -47,7 +46,7 @@ export default function AuthLayout({ title, subtitle, character = 'owl', mood = 
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
           {subtitle && <p className="mt-2 font-semibold text-ink-soft">{subtitle}</p>}
           <div className="mt-8">{children}</div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

@@ -124,7 +124,7 @@ export default function MemoryMatch({ onComplete }) {
             >
               <motion.div className="preserve-3d relative h-full w-full" animate={{ rotateY: isOpen ? 180 : 0 }} transition={{ duration: 0.45, type: 'spring', stiffness: 200, damping: 20 }}>
                 <div className="backface-hidden absolute inset-0 grid place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-violet-400 to-pink-400 shadow-[0_5px_0_0_#7e22ce] sm:rounded-3xl">
-                  <div className="grid h-1/2 w-1/2 place-items-center rounded-full bg-white/25">
+                  <div className="grid h-1/2 w-1/2 place-items-center rounded-full bg-white/25 p-1.5 [&_svg]:h-full [&_svg]:w-full">
                     <Star size={36} color="#fff" />
                   </div>
                 </div>

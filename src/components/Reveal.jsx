@@ -1,18 +1,22 @@
-import { motion } from 'framer-motion'
+import { useEffect, useRef, useState } from 'react'
+import { observeOnce } from '../utils/viewport'
 
-/* Scroll-triggered entrance animation wrapper. */
-export default function Reveal({ children, delay = 0, y = 32, className, as = 'div', ...rest }) {
-  const M = motion[as] ?? motion.div
+/* Scroll-triggered entrance animation wrapper backed by a single shared IntersectionObserver. */
+export default function Reveal({ children, delay = 0, y = 24, className = '', as = 'div', style, ...rest }) {
+  const Tag = as
+  const ref = useRef(null)
+  const [shown, setShown] = useState(false)
+
+  useEffect(() => observeOnce(ref.current, () => setShown(true)), [])
+
   return (
-    <M
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
+    <Tag
+      ref={ref}
+      className={`wk-reveal ${shown ? 'wk-reveal-visible' : ''} ${className}`}
+      style={{ '--wk-y': `${y}px`, '--wk-delay': `${delay}s`, ...style }}
       {...rest}
     >
       {children}
-    </M>
+    </Tag>
   )
 }

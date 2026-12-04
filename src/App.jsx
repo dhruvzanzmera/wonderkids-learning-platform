@@ -1,6 +1,5 @@
 import { lazy } from 'react'
 import { Route, Routes } from 'react-router-dom'
-import { MotionConfig } from 'framer-motion'
 import { ToastProvider } from './context/ToastContext'
 import { AuthProvider } from './context/AuthContext'
 import { GuestRoute, ProtectedRoute } from './components/ProtectedRoute'
@@ -30,32 +29,30 @@ const NotFound = lazy(() => import('./pages/NotFound'))
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <ToastProvider>
-        <AuthProvider>
-          <Routes>
-            <Route element={<MainLayout />}>
-              <Route index element={<Home />} />
-              <Route path="learn" element={<Learn />} />
-              <Route path="learn/:subjectId" element={<SubjectPage />} />
-              <Route path="games" element={<Games />} />
-              <Route path="games/:gameId" element={<GamePage />} />
-              <Route path="stories" element={<Stories />} />
-              <Route path="stories/:storyId" element={<StoryPage />} />
-              <Route path="activities" element={<Activities />} />
-              <Route path="activities/:activityId" element={<ActivityPage />} />
-              <Route path="about" element={<About />} />
-              <Route path="contact" element={<Contact />} />
-              <Route path="login" element={<GuestRoute><Login /></GuestRoute>} />
-              <Route path="register" element={<GuestRoute><Register /></GuestRoute>} />
-              <Route path="forgot-password" element={<ForgotPassword />} />
-              <Route path="dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-              <Route path="profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-              <Route path="*" element={<NotFound />} />
-            </Route>
-          </Routes>
-        </AuthProvider>
-      </ToastProvider>
-    </MotionConfig>
+    <ToastProvider>
+      <AuthProvider>
+        <Routes>
+          <Route element={<MainLayout />}>
+            <Route index element={<Home />} />
+            <Route path="learn" element={<Learn />} />
+            <Route path="learn/:subjectId" element={<SubjectPage />} />
+            <Route path="games" element={<Games />} />
+            <Route path="games/:gameId" element={<GamePage />} />
+            <Route path="stories" element={<Stories />} />
+            <Route path="stories/:storyId" element={<StoryPage />} />
+            <Route path="activities" element={<Activities />} />
+            <Route path="activities/:activityId" element={<ActivityPage />} />
+            <Route path="about" element={<About />} />
+            <Route path="contact" element={<Contact />} />
+            <Route path="login" element={<GuestRoute><Login /></GuestRoute>} />
+            <Route path="register" element={<GuestRoute><Register /></GuestRoute>} />
+            <Route path="forgot-password" element={<ForgotPassword />} />
+            <Route path="dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+            <Route path="profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </AuthProvider>
+    </ToastProvider>
   )
 }
